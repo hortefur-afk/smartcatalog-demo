@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#d6336c" />
+  <title>SmartCatalog PRO — Belleza</title>
+  <meta name="description" content="Catálogo de belleza premium tipo app móvil." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ===== Marco tipo teléfono (en escritorio) ===== -->
+  <div class="phone-frame">
+    <div id="app" class="app">
+
+      <!-- ============ PANTALLA DE BIENVENIDA ============ -->
+      <section id="splash" class="splash">
+        <div class="splash__bubbles">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="splash__content">
+          <div class="splash__logo">
+            <span class="splash__logo-icon">✦</span>
+          </div>
+          <h1 class="splash__brand">SmartCatalog <b>PRO</b></h1>
+          <p class="splash__tagline">Tu belleza, en la palma de tu mano</p>
+          <div class="splash__loader"><span></span></div>
+        </div>
+        <div class="splash__footer">Demo v1.0 · Belleza & Cosmética</div>
+      </section>
+
+      <!-- ============ TUTORIAL INTERACTIVO ============ -->
+      <section id="tutorial" class="tutorial hidden">
+        <button class="tutorial__skip" id="tutorialSkip">Saltar</button>
+        <div class="tutorial__slides" id="tutorialSlides">
+          <!-- slides inyectados por JS -->
+        </div>
+        <div class="tutorial__dots" id="tutorialDots"></div>
+        <div class="tutorial__actions">
+          <button class="btn btn--ghost" id="tutorialPrev">Atrás</button>
+          <button class="btn btn--primary" id="tutorialNext">Siguiente</button>
+        </div>
+      </section>
+
+      <!-- ============ APP PRINCIPAL ============ -->
+      <main id="main" class="main hidden">
+
+        <!-- Header -->
+        <header class="topbar">
+          <div class="topbar__row">
+            <div class="topbar__brand">
+              <span class="topbar__brand-icon">✦</span>
+              <div>
+                <strong>SmartCatalog</strong>
+                <small>PRO · Belleza</small>
+              </div>
+            </div>
+            <div class="topbar__actions">
+              <button class="icon-btn" id="openFavorites" aria-label="Favoritos">
+                ❤️<span class="badge" id="favBadge">0</span>
+              </button>
+              <button class="icon-btn" id="openCart" aria-label="Carrito">
+                🛒<span class="badge" id="cartBadge">0</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Buscador -->
+          <div class="search">
+            <span class="search__icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Buscar labial, base, brocha..." autocomplete="off" />
+            <button class="search__clear hidden" id="searchClear" aria-label="Limpiar">✕</button>
+          </div>
+        </header>
+
+        <!-- Vista principal: catálogo -->
+        <div id="view-catalog" class="view">
+          <!-- Banner -->
+          <div class="hero">
+            <div class="hero__text">
+              <span class="hero__tag">Nueva colección</span>
+              <h2>Hasta <b>40%</b> de descuento</h2>
+              <p>Glow Edition 2026 ✨</p>
+            </div>
+          </div>
+
+          <!-- Categorías -->
+          <div class="cats" id="catList"></div>
+
+          <!-- Encabezado de sección -->
+          <div class="section-head">
+            <h3 id="sectionTitle">Todos los productos</h3>
+            <span class="section-count" id="resultCount"></span>
+          </div>
+
+          <!-- Grid de productos -->
+          <div class="grid" id="productGrid"></div>
+
+          <!-- Estado vacío -->
+          <div class="empty hidden" id="emptyState">
+            <div class="empty__icon">🔎</div>
+            <p>No encontramos productos</p>
+            <small>Prueba con otra palabra o categoría</small>
+          </div>
+        </div>
+
+        <!-- Vista: favoritos -->
+        <div id="view-favorites" class="view hidden">
+          <div class="section-head">
+            <h3>Tus favoritos ❤️</h3>
+            <button class="link-btn" id="backFromFav">← Volver</button>
+          </div>
+          <div class="grid" id="favGrid"></div>
+          <div class="empty hidden" id="favEmpty">
+            <div class="empty__icon">💔</div>
+            <p>Aún no tienes favoritos</p>
+            <small>Toca el corazón en cualquier producto</small>
+          </div>
+        </div>
+      </main>
+
+      <!-- ============ BARRA DE NAVEGACIÓN INFERIOR ============ -->
+      <nav class="tabbar hidden" id="tabbar">
+        <button class="tab is-active" data-tab="catalog">🏠<span>Inicio</span></button>
+        <button class="tab" data-tab="favorites">❤️<span>Favoritos</span></button>
+        <button class="tab" data-tab="cart">🛒<span>Carrito</span></button>
+      </nav>
+
+      <!-- ============ PANEL LATERAL: CARRITO ============ -->
+      <div class="overlay hidden" id="overlay"></div>
+
+      <aside class="drawer" id="cartDrawer">
+        <div class="drawer__head">
+          <h3>Tu carrito 🛒</h3>
+          <button class="icon-btn" id="closeCart">✕</button>
+        </div>
+        <div class="drawer__body" id="cartItems"></div>
+        <div class="cart-empty hidden" id="cartEmpty">
+          <div class="empty__icon">🛒</div>
+          <p>Tu carrito está vacío</p>
+          <small>Agrega productos para continuar</small>
+        </div>
+        <div class="drawer__foot" id="cartFoot">
+          <div class="cart-total">
+            <span>Total</span>
+            <strong id="cartTotal">$0</strong>
+          </div>
+          <button class="btn btn--primary btn--block" id="goCheckout">Continuar compra</button>
+        </div>
+      </aside>
+
+      <!-- ============ MODAL: DETALLE DE PRODUCTO ============ -->
+      <div class="modal hidden" id="productModal">
+        <div class="modal__card" id="productModalCard"></div>
+      </div>
+
+      <!-- ============ MODAL: CHECKOUT ============ -->
+      <div class="modal hidden" id="checkoutModal">
+        <div class="modal__card">
+          <div class="modal__head">
+            <h3>Finalizar pedido 💳</h3>
+            <button class="icon-btn" id="closeCheckout">✕</button>
+          </div>
+          <div class="modal__body">
+            <div class="order-mini" id="orderMini"></div>
+            <form id="checkoutForm" class="form" novalidate>
+              <label class="field">
+                <span>Nombre completo *</span>
+                <input type="text" name="name" id="custName" placeholder="Ej: María González" required />
+              </label>
+              <label class="field">
+                <span>Teléfono *</span>
+                <input type="tel" name="phone" id="custPhone" placeholder="Ej: 300 123 4567" required />
+              </label>
+              <label class="field">
+                <span>Dirección de entrega *</span>
+                <textarea name="address" id="custAddress" rows="2" placeholder="Calle, número, ciudad" required></textarea>
+              </label>
+              <label class="field">
+                <span>Nota (opcional)</span>
+                <input type="text" name="note" id="custNote" placeholder="Ej: Entregar en la tarde" />
+              </label>
+              <div class="checkout-total">
+                <span>Total a pagar</span>
+                <strong id="checkoutTotal">$0</strong>
+              </div>
+              <button type="submit" class="btn btn--whatsapp btn--block">
+                <span class="wa-icon">💬</span> Enviar pedido por WhatsApp
+              </button>
+              <p class="form__hint">Se abrirá WhatsApp con el resumen de tu pedido listo para enviar.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toast -->
+      <div class="toast" id="toast"></div>
+
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
